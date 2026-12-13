@@ -1,0 +1,53 @@
+/* Lantern Tide shell: the canvas owns the scene, the page only frames it. */
+:root {
+  --ink: #102a33;
+  --deep: #0e3a45;
+  --paper: #fff7e8;
+  --lantern: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #17485a 0%, var(--deep) 55%, #082630 100%);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--paper);
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+#game {
+  display: block;
+  width: 100vw;
+  height: 100dvh;
+  touch-action: none;
+  cursor: crosshair;
+  outline: none;
+}
+
+#game:focus-visible {
+  box-shadow: inset 0 0 0 3px var(--lantern);
+}
+
+#fallback {
+  max-width: 32rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+#fallback h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 0.04em;
+}
